@@ -231,8 +231,6 @@ Then tried the standard separator characters — `&`, `&&`, `|`, a literal `\n`,
 
 ![A probe with a literal backslash-n separator being treated as part of the hostname.](./img/silent-monitor-probe-newline-attempt-1.png)
 
-![A repeated probe with a literal backslash-n separator, again failing to inject.](./img/silent-monitor-probe-newline-attempt-2.png)
-
 The dashboard's audit log showed entries of  another operator's health checks being logged as `127.0.0.1%0awhoami` and `127.0.0.1%0id` — `%0a`, the URL-encoded newline, so I was a bit confused on why this didn't work. 
 
 I opened the browser's dev tools Network tab while submitting the probe to see exactly what the request looked like, and realised I could intercept it and edit it directly rather than typing into the field — so I captured the request in Burp and sent it to Repeater. 
